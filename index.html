@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gleicy Santos Beauty</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+        }
+        
+        .business-card {
+            width: 350px;
+            height: 200px;
+            perspective: 1000px;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+        }
+        
+        .business-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        
+        .card-front {
+            background-color: #000000;
+            color: #D4AF37; /* Gold color */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .logo span {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo::after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: rgba(212, 175, 55, 0.1); /* Gold with transparency */
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .tagline {
+            font-size: 16px;
+            font-style: italic;
+        }
+        
+        .card-back {
+            background: #000000; /* Black background */
+            color: #D4AF37; /* Gold text */
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            font-size: 10px;
+            overflow: hidden;
+        }
+        
+        .mini-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+        
+        .mini-logo .logo {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+        
+        .mini-logo .name {
+            font-size: 14px;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            margin-bottom: 5px;
+        }
+        
+        .services {
+            flex: 1;
+            line-height: 1.4;
+            padding-right: 10px;
+            overflow-y: auto;
+        }
+        
+        .services ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .services li {
+            margin-bottom: 4px;
+            position: relative;
+            padding-left: 12px;
+            font-size: 9px;
+        }
+        
+        .services li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #D4AF37; /* Gold color */
+        }
+        
+        .contact {
+            flex: 1;
+            line-height: 1.4;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 9px;
+        }
+        
+        .contact-item i {
+            margin-right: 6px;
+            font-size: 10px;
+            color: #D4AF37; /* Gold color */
+            width: 12px;
+            text-align: center;
+        }
+        
+        .address {
+            font-size: 8px;
+            text-align: center;
+            padding-top: 5px;
+            border-top: 1px dashed #D4AF37; /* Gold dashed line */
+            line-height: 1.4;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="business-card">
+        <div class="card-inner">
+            <!-- Frente do cartão -->
+            <div class="card-front">
+                <div class="logo">GS</div>
+                <div class="name">GLEICY SANTOS</div>
+                <div class="tagline">Beauty</div>
+            </div>
+            
+            <!-- Verso do cartão - Versão Compacta -->
+            <div class="card-back">
+                <div class="mini-logo">
+                    <div class="logo">GS</div>
+                    <div class="name">GLEICY SANTOS</div>
+                </div>
+                
+                <div class="content-wrapper">
+                    <div class="services">
+                        <ul>
+                            <li>Designer de sobrancelhas</li>
+                            <li>Extensão de cílios</li>
+                            <li>Micropigmentação</li>
+                            <li>Brow Lamination</li>
+                            <li>Dermaplaning</li>
+                            <li>Lash Lifting</li>
+                            <li>Hidra Gloss</li>
+                            <li>BB Glow</li>
+                            <li>Cursos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="contact">
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i> (62) 98126-7472
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-instagram"></i> gleicysantosbeauty
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-facebook-f"></i> Gleicy S.Beauty
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="address">
+                    Rua 05 c/20, Edifício Ambassador, Nº 1031, Sala 14<br>
+                    Setor Central - Goiânia
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
